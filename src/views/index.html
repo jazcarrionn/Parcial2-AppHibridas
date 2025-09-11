@@ -2,23 +2,164 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>API de Cafeterías en Buenos Aires</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <h1>Bienvenido a la API de Cafeterías en Buenos Aires</h1>
-  <p>Esta API permite gestionar información sobre cafeterías y tipos de café.</p>
-  
-  <h2>Endpoints disponibles</h2>
-  <ul>
-    <li><a href="/cafeterias">/cafeterias</a> → Listado de cafeterías</li>
-    <li><a href="/tipos-cafe">/tipos-cafe</a> → Listado de tipos de café</li>
-  </ul>
+<body class="container py-4">
 
-  <footer>
-    <p>Nombre y Apellido: [Tu Nombre]</p>
+  <h1 class="mb-4">Bienvenido a la API de Cafeterías en Buenos Aires</h1>
+  <p>Esta API permite gestionar información sobre cafeterías y tipos de café.</p>
+
+  <!-- Filtros y búsqueda cafeterías -->
+  <section class="mb-4">
+    <h2>Cafeterías</h2>
+    <div class="row g-3 mb-3">
+      <div class="col-md-4">
+        <input type="text" id="searchCafeteria" class="form-control" placeholder="Buscar por nombre">
+      </div>
+      <div class="col-md-4">
+        <input type="text" id="filterCafeteria" class="form-control" placeholder="Filtrar por barrio">
+      </div>
+      <div class="col-md-4">
+        <button id="resetCafeteria" class="btn btn-secondary w-100">Restablecer filtros</button>
+      </div>
+    </div>
+    <div id="cafeteriasList" class="row row-cols-1 row-cols-md-3 g-4"></div>
+    <p id="noCafeterias" class="text-center text-danger mt-3" style="display:none;">
+      No se encontró ninguna cafetería con esos criterios.
+    </p>
+  </section>
+
+  <!-- Filtros y búsqueda tipos de café -->
+  <section class="mb-5">
+    <h2>Tipos de Café</h2>
+    <div class="row g-3 mb-3">
+      <div class="col-md-4">
+        <input type="text" id="searchCafe" class="form-control" placeholder="Buscar por nombre">
+      </div>
+      <div class="col-md-4">
+        <input type="text" id="filterCafe" class="form-control" placeholder="Filtrar por origen">
+      </div>
+      <div class="col-md-4">
+        <button id="resetCafe" class="btn btn-secondary w-100">Restablecer filtros</button>
+      </div>
+    </div>
+    <div id="tiposCafeList" class="row row-cols-1 row-cols-md-3 g-4"></div>
+    <p id="noCafes" class="text-center text-danger mt-3" style="display:none;">
+      No se encontró ningún tipo de café con esos criterios.
+    </p>
+  </section>
+
+  <footer class="mt-5">
+    <p>Nombre y Apellido: Ana Delfina Iribarren y Jazmin Carrión</p>
     <p>Materia: Aplicaciones Híbridas</p>
-    <p>Docente: [Nombre del docente]</p>
-    <p>Comisión: [Tu comisión]</p>
+    <p>Docente: Jonathan Emanuel Cruz</p>
+    <p>Comisión: DWM4AP</p>
   </footer>
+
+  <!-- Scripts -->
+  <script>
+  const baseURL = 'http://localhost:3000';
+
+  async function fetchCafeterias() {
+    const name = document.getElementById('searchCafeteria').value;
+    const barrio = document.getElementById('filterCafeteria').value;
+    let url = baseURL + '/cafeterias?';
+    if(name) url += 'nombre=' + name + '&';
+    if(barrio) url += 'barrio=' + barrio;
+    const res = await fetch(url);
+    const data = await res.json();
+    displayCafeterias(data);
+  }
+
+  async function fetchTiposCafe() {
+    const name = document.getElementById('searchCafe').value;
+    const origen = document.getElementById('filterCafe').value;
+    let url = baseURL + '/tipos-cafe?';
+    if(name) url += 'nombre=' + name + '&';
+    if(origen) url += 'origen=' + origen;
+    const res = await fetch(url);
+    const data = await res.json();
+    displayTiposCafe(data);
+  }
+
+  function displayCafeterias(cafeterias) {
+    const container = document.getElementById('cafeteriasList');
+    const noCaf = document.getElementById('noCafeterias');
+    container.innerHTML = '';
+    if(cafeterias.length === 0) {
+      noCaf.style.display = 'block';
+      return;
+    } else {
+      noCaf.style.display = 'none';
+    }
+    cafeterias.forEach(c => {
+      const imgPath = `/imagenes/${c.imagen || 'default-cafe.jpg'}`;
+      const card = `
+        <div class="col">
+          <div class="card h-100">
+            <img src="${imgPath}" class="card-img-top" alt="${c.nombre}">
+            <div class="card-body">
+              <h5 class="card-title">${c.nombre}</h5>
+              <p class="card-text">Barrio: ${c.barrio}<br>Dirección: ${c.direccion}<br>Horario: ${c.horario}</p>
+            </div>
+          </div>
+        </div>`;
+      container.innerHTML += card;
+    });
+  }
+
+  function displayTiposCafe(cafes) {
+    const container = document.getElementById('tiposCafeList');
+    const noCafe = document.getElementById('noCafes');
+    container.innerHTML = '';
+    if(cafes.length === 0) {
+      noCafe.style.display = 'block';
+      return;
+    } else {
+      noCafe.style.display = 'none';
+    }
+    cafes.forEach(c => {
+      const imgPath = `/imagenes/${c.imagen || 'default-cafe.jpg'}`;
+      const card = `
+        <div class="col">
+          <div class="card h-100">
+            <img src="${imgPath}" class="card-img-top" alt="${c.nombre}">
+            <div class="card-body">
+              <h5 class="card-title">${c.nombre}</h5>
+              <p class="card-text">Origen: ${c.origen}<br>${c.descripcion || ''}</p>
+            </div>
+          </div>
+        </div>`;
+      container.innerHTML += card;
+    });
+  }
+
+  // Event listeners
+  document.getElementById('searchCafeteria').addEventListener('input', fetchCafeterias);
+  document.getElementById('filterCafeteria').addEventListener('input', fetchCafeterias);
+  document.getElementById('resetCafeteria').addEventListener('click', () => {
+    document.getElementById('searchCafeteria').value = '';
+    document.getElementById('filterCafeteria').value = '';
+    fetchCafeterias();
+  });
+
+  document.getElementById('searchCafe').addEventListener('input', fetchTiposCafe);
+  document.getElementById('filterCafe').addEventListener('input', fetchTiposCafe);
+  document.getElementById('resetCafe').addEventListener('click', () => {
+    document.getElementById('searchCafe').value = '';
+    document.getElementById('filterCafe').value = '';
+    fetchTiposCafe();
+  });
+
+  // Inicial
+  fetchCafeterias();
+  fetchTiposCafe();
+  </script>
+
 </body>
 </html>
