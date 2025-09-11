@@ -51,20 +51,3 @@ exports.remove = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-
-// Obtener tipos de café con filtros y búsqueda
-exports.getAll = async (req, res) => {
-  try {
-    const { origen, nombre } = req.query;
-    let filter = {};
-
-    if (origen) filter.origen = origen;
-    if (nombre) filter.nombre = { $regex: nombre, $options: "i" };
-
-    const tipos = await TipoCafe.find(filter);
-    res.json(tipos);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
-

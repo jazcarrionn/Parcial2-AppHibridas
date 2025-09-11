@@ -51,20 +51,3 @@ exports.remove = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-
-// Obtener cafeterías con filtros y búsqueda
-exports.getAll = async (req, res) => {
-  try {
-    const { barrio, nombre } = req.query; 
-    let filter = {};
-
-    if (barrio) filter.barrio = barrio;
-    if (nombre) filter.nombre = { $regex: nombre, $options: "i" }; // búsqueda insensible a mayúsculas
-
-    const cafeterias = await Cafeteria.find(filter);
-    res.json(cafeterias);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
-

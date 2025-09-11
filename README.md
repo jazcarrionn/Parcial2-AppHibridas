@@ -1,9 +1,9 @@
 # Parcial API Cafeterías
 
-**Nombre y Apellido:** Jazmín Carrión  
-**Materia:** Aplicaciones Híbridas  
-**Docente:** [Nombre del docente]  
-**Comisión:** [Tu comisión]  
+Nombre y Apellido: Jazmin Carrión  
+Materia: Aplicaciones Híbridas  
+Docente: [Nombre del docente]  
+Comisión: [Tu comisión]  
 
 ## Descripción
 API RESTful para gestionar cafeterías y tipos de café en Buenos Aires.
