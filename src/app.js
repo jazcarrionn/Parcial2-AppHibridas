@@ -7,6 +7,9 @@ const tipoCafeRoutes = require("./routes/tipoCafeRoutes");
 // Middlewares
 app.use(express.json());
 
+// Servir archivos estáticos (css, imágenes, js)
+app.use(express.static(path.join(__dirname, "css")));
+
 // Rutas principales
 app.use("/cafeterias", cafeteriaRoutes);
 app.use("/tipos-cafe", tipoCafeRoutes);

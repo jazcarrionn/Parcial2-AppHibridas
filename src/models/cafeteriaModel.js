@@ -9,4 +9,4 @@ const CafeteriaSchema = new mongoose.Schema({
   horario: { type: String }
 });
 
-module.exports = mongoose.model("Cafeteria", CafeteriaSchema);
+module.exports = mongoose.model("Cafeteria", CafeteriaSchema, "cafeterias");
