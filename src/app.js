@@ -3,6 +3,8 @@ const path = require("path");
 const app = express();
 const cafeteriaRoutes = require("./routes/cafeteriaRoutes");
 const tipoCafeRoutes = require("./routes/tipoCafeRoutes");
+const usuarioRoutes = require("./routes/usuarioRoutes");
+
 
 // Middlewares
 app.use(express.json());

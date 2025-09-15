@@ -5,7 +5,6 @@ const UsuarioSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true }, // si más adelante querés encriptar, se hace acá
   rol: { type: String, enum: ["admin", "cliente"], default: "cliente" },
-  fechaRegistro: { type: Date, default: Date.now }
 });
 
 module.exports = mongoose.model("Usuario", UsuarioSchema, "usuarios");

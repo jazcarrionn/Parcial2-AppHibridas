@@ -1,12 +1,12 @@
 # Parcial API Cafeterías
 
-Nombre y Apellido: Jazmin Carrión  
+Nombre y Apellido: Jazmin Carrión y Ana Delfina Iribarren  
 Materia: Aplicaciones Híbridas  
-Docente: [Nombre del docente]  
-Comisión: [Tu comisión]  
+Docente: Jonathan Emanuel Cruz  
+Comisión: DWM4AP
 
 ## Descripción
-API RESTful para gestionar cafeterías y tipos de café en Buenos Aires.
+API RESTful para gestionar cafeterías, tipos de café y usuarios en Buenos Aires.
 
 ## Cómo correr el proyecto
 1. Instalar dependencias: `npm install`  
@@ -31,3 +31,11 @@ API RESTful para gestionar cafeterías y tipos de café en Buenos Aires.
 - `PUT /tipos-cafe/:id` → Actualizar
 - `DELETE /tipos-cafe/:id` → Eliminar
 - `GET /tipos-cafe?origen=<origen>&nombre=<nombre>` → Filtrar/buscar
+
+### Usuarios
+- `GET /usuarios` → Listar todos
+- `GET /usuarios/:id` → Obtener por ID
+- `POST /usuarios` → Crear nuevo usuario
+- `PUT /usuarios/:id` → Actualizar usuario
+- `DELETE /usuarios/:id` → Eliminar usuario
+- `GET /usuarios?nombre=<nombre>&email=<email>` → Filtrar/buscar

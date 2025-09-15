@@ -8,52 +8,88 @@
   <!-- CSS personalizado -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="container mt-4">
+<body>
 
-  <h1 class="mb-4 text-center">Bienvenido a la API de Cafeterías en Buenos Aires</h1>
-  <p class="lead text-center">Esta API permite gestionar información sobre cafeterías y tipos de café.</p>
+  <main class="container mt-4">
+    <h1 class="mb-4 text-center">📚 Documentación de la API de Cafeterías en Buenos Aires</h1>
+    <p class="lead text-center">Esta API permite gestionar información sobre <strong>cafeterías</strong>, <strong>tipos de café</strong> y <strong>usuarios</strong>.</p>
 
-  <h2 class="mt-5">Endpoints disponibles</h2>
+    <h2 class="mt-5">Endpoints disponibles</h2>
 
-  <div class="mt-4">
-    <h3>Cafeterías</h3>
-    <ul class="list-group mb-4">
-      <li class="list-group-item"><a href="/cafeterias">GET /cafeterias</a> → Listar todas las cafeterías</li>
-      <li class="list-group-item"><a href="/cafeterias/:id">GET /cafeterias/:id</a> → Obtener cafetería por ID</li>
-      <li class="list-group-item">POST /cafeterias → Crear nueva cafetería</li>
-      <li class="list-group-item">PUT /cafeterias/:id → Actualizar cafetería</li>
-      <li class="list-group-item">DELETE /cafeterias/:id → Eliminar cafetería</li>
-      <li class="list-group-item">
-        Filtros y búsqueda:
-        <ul>
-          <li><code>/cafeterias?barrio=Palermo</code> → Filtrar por barrio</li>
-          <li><code>/cafeterias?nombre=Lattente</code> → Buscar por nombre</li>
-          <li><code>/cafeterias?barrio=Palermo&nombre=Lattente</code> → Combinar filtros</li>
+    <!-- Sección Cafeterías -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-dark text-white">
+        Cafeterías
+      </div>
+      <div class="card-body">
+        <ul class="list-group">
+          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/cafeterias">/cafeterias</a> → Listar todas las cafeterías</li>
+          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/cafeterias/:id">/cafeterias/:id</a> → Obtener cafetería por ID</li>
+          <li class="list-group-item"><span class="badge bg-primary">POST</span> /cafeterias → Crear nueva cafetería</li>
+          <li class="list-group-item"><span class="badge bg-warning text-dark">PUT</span> /cafeterias/:id → Actualizar cafetería</li>
+          <li class="list-group-item"><span class="badge bg-danger">DELETE</span> /cafeterias/:id → Eliminar cafetería</li>
+          <li class="list-group-item">
+            <strong>Filtros y búsqueda:</strong>
+            <ul class="mt-2">
+              <li><code>/cafeterias?barrio=Palermo</code> → Filtrar por barrio</li>
+              <li><code>/cafeterias?nombre=Lattente</code> → Buscar por nombre</li>
+              <li><code>/cafeterias?barrio=Palermo&nombre=Lattente</code> → Combinar filtros</li>
+            </ul>
+          </li>
         </ul>
-      </li>
-    </ul>
-  </div>
+      </div>
+    </div>
 
-  <div class="mt-4">
-    <h3>Tipos de café</h3>
-    <ul class="list-group mb-4">
-      <li class="list-group-item"><a href="/tipos-cafe">GET /tipos-cafe</a> → Listar todos los tipos de café</li>
-      <li class="list-group-item"><a href="/tipos-cafe/:id">GET /tipos-cafe/:id</a> → Obtener tipo de café por ID</li>
-      <li class="list-group-item">POST /tipos-cafe → Crear nuevo tipo de café</li>
-      <li class="list-group-item">PUT /tipos-cafe/:id → Actualizar tipo de café</li>
-      <li class="list-group-item">DELETE /tipos-cafe/:id → Eliminar tipo de café</li>
-      <li class="list-group-item">
-        Filtros y búsqueda:
-        <ul>
-          <li><code>/tipos-cafe?origen=Colombia</code> → Filtrar por origen</li>
-          <li><code>/tipos-cafe?nombre=Arábica</code> → Buscar por nombre</li>
-          <li><code>/tipos-cafe?origen=Colombia&nombre=Arábica</code> → Combinar filtros</li>
+    <!-- Sección Tipos de Café -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-dark text-white">
+        Tipos de café
+      </div>
+      <div class="card-body">
+        <ul class="list-group">
+          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/tipos-cafe">/tipos-cafe</a> → Listar todos los tipos de café</li>
+          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/tipos-cafe/:id">/tipos-cafe/:id</a> → Obtener tipo de café por ID</li>
+          <li class="list-group-item"><span class="badge bg-primary">POST</span> /tipos-cafe → Crear nuevo tipo de café</li>
+          <li class="list-group-item"><span class="badge bg-warning text-dark">PUT</span> /tipos-cafe/:id → Actualizar tipo de café</li>
+          <li class="list-group-item"><span class="badge bg-danger">DELETE</span> /tipos-cafe/:id → Eliminar tipo de café</li>
+          <li class="list-group-item">
+           <strong>Filtros y búsqueda:</strong>
+            <ul class="mt-2">
+              <li><code>/tipos-cafe?origen=Colombia</code> → Filtrar por origen</li>
+              <li><code>/tipos-cafe?nombre=Arábica</code> → Buscar por nombre</li>
+              <li><code>/tipos-cafe?origen=Colombia&nombre=Arábica</code> → Combinar filtros</li>
+            </ul>
+          </li>
         </ul>
-      </li>
-    </ul>
-  </div>
+      </div>
+    </div>
 
-  <footer class="text-center text-black py-3 footer-custom">
+    <!-- Sección Usuarios -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-dark text-white">
+         Usuarios
+      </div>
+      <div class="card-body">
+        <ul class="list-group">
+          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/usuarios">/usuarios</a> → Listar todos los usuarios</li>
+          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/usuarios/:id">/usuarios/:id</a> → Obtener usuario por ID</li>
+          <li class="list-group-item"><span class="badge bg-primary">POST</span> /usuarios → Crear nuevo usuario</li>
+          <li class="list-group-item"><span class="badge bg-warning text-dark">PUT</span> /usuarios/:id → Actualizar usuario</li>
+          <li class="list-group-item"><span class="badge bg-danger">DELETE</span> /usuarios/:id → Eliminar usuario</li>
+          <li class="list-group-item">
+           <strong>Filtros y búsqueda:</strong>
+            <ul class="mt-2">
+              <li><code>/usuarios?nombre=Pedro</code> → Buscar por nombre</li>
+              <li><code>/usuarios?email=pedro@example.com</code> → Buscar por email</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer bg-black text-white text-center py-3 w-100">
     <p>Alumnas: Ana Delfina Iribarren y Jazmin Carrión</p>
     <p>Materia: Aplicaciones Híbridas</p>
     <p>Docente: Jonathan Emanuel Curz</p>
