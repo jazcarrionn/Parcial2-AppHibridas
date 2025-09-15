@@ -13,6 +13,7 @@ app.use(express.static(path.join(__dirname, "css")));
 // Rutas principales
 app.use("/cafeterias", cafeteriaRoutes);
 app.use("/tipos-cafe", tipoCafeRoutes);
+app.use("/usuarios", usuarioRoutes);
 
 // Página principal
 app.get("/", (req, res) => {

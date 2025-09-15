@@ -11,7 +11,3 @@ app.listen(PORT, () => {
 });
 
 const Cafeteria = require("./src/models/cafeteriaModel");
-
-Cafeteria.find()
-  .then(docs => console.log("Documentos encontrados:", docs))
-  .catch(err => console.error("Error al buscar:", err));
