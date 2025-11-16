@@ -2,62 +2,53 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>API de Cafeterías en Buenos Aires</title>
-  <!-- Bootstrap CSS -->
+  <title>API de Orby - Servicios y Profesionales</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- CSS personalizado -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-
   <main class="container mt-4">
-    <h1 class="mb-4 text-center">📚 Documentación de la API de Cafeterías en Buenos Aires</h1>
-    <p class="lead text-center">Esta API permite gestionar información sobre <strong>cafeterías</strong>, <strong>tipos de café</strong> y <strong>usuarios</strong>.</p>
+    <h1 class="mb-4 text-center">🌐 API de Orby</h1>
+    <p class="lead text-center">Esta API permite gestionar información sobre <strong>servicios</strong>, <strong>profesionales</strong> y <strong>usuarios</strong> dentro del ecosistema de Orby.</p>
 
     <h2 class="mt-5">Endpoints disponibles</h2>
 
-    <!-- Sección Cafeterías -->
+    <!-- Sección Servicios -->
     <div class="card shadow-sm mb-4">
-      <div class="card-header bg-dark text-white">
-        Cafeterías
-      </div>
+      <div class="card-header bg-dark text-white">Servicios</div>
       <div class="card-body">
         <ul class="list-group">
-          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/cafeterias">/cafeterias</a> → Listar todas las cafeterías</li>
-          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/cafeterias/:id">/cafeterias/:id</a> → Obtener cafetería por ID</li>
-          <li class="list-group-item"><span class="badge bg-primary">POST</span> /cafeterias → Crear nueva cafetería</li>
-          <li class="list-group-item"><span class="badge bg-warning text-dark">PUT</span> /cafeterias/:id → Actualizar cafetería</li>
-          <li class="list-group-item"><span class="badge bg-danger">DELETE</span> /cafeterias/:id → Eliminar cafetería</li>
+          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/servicios">/servicios</a> → Listar todos los servicios</li>
+          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/servicios/:id">/servicios/:id</a> → Obtener servicio por ID</li>
+          <li class="list-group-item"><span class="badge bg-primary">POST</span> /servicios → Crear nuevo servicio</li>
+          <li class="list-group-item"><span class="badge bg-warning text-dark">PUT</span> /servicios/:id → Actualizar servicio</li>
+          <li class="list-group-item"><span class="badge bg-danger">DELETE</span> /servicios/:id → Eliminar servicio</li>
           <li class="list-group-item">
             <strong>Filtros y búsqueda:</strong>
             <ul class="mt-2">
-              <li><code>/cafeterias?barrio=Palermo</code> → Filtrar por barrio</li>
-              <li><code>/cafeterias?nombre=Lattente</code> → Buscar por nombre</li>
-              <li><code>/cafeterias?barrio=Palermo&nombre=Lattente</code> → Combinar filtros</li>
+              <li><code>/servicios?categoria=Hogar</code> → Filtrar por categoría</li>
+              <li><code>/servicios?nombre=Pintura</code> → Buscar por nombre</li>
             </ul>
           </li>
         </ul>
       </div>
     </div>
 
-    <!-- Sección Tipos de Café -->
+    <!-- Sección Profesionales -->
     <div class="card shadow-sm mb-4">
-      <div class="card-header bg-dark text-white">
-        Tipos de café
-      </div>
+      <div class="card-header bg-dark text-white">Profesionales</div>
       <div class="card-body">
         <ul class="list-group">
-          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/tipos-cafe">/tipos-cafe</a> → Listar todos los tipos de café</li>
-          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/tipos-cafe/:id">/tipos-cafe/:id</a> → Obtener tipo de café por ID</li>
-          <li class="list-group-item"><span class="badge bg-primary">POST</span> /tipos-cafe → Crear nuevo tipo de café</li>
-          <li class="list-group-item"><span class="badge bg-warning text-dark">PUT</span> /tipos-cafe/:id → Actualizar tipo de café</li>
-          <li class="list-group-item"><span class="badge bg-danger">DELETE</span> /tipos-cafe/:id → Eliminar tipo de café</li>
+          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/profesionales">/profesionales</a> → Listar todos los profesionales</li>
+          <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/profesionales/:id">/profesionales/:id</a> → Obtener profesional por ID</li>
+          <li class="list-group-item"><span class="badge bg-primary">POST</span> /profesionales → Crear nuevo profesional</li>
+          <li class="list-group-item"><span class="badge bg-warning text-dark">PUT</span> /profesionales/:id → Actualizar profesional</li>
+          <li class="list-group-item"><span class="badge bg-danger">DELETE</span> /profesionales/:id → Eliminar profesional</li>
           <li class="list-group-item">
-           <strong>Filtros y búsqueda:</strong>
+            <strong>Filtros y búsqueda:</strong>
             <ul class="mt-2">
-              <li><code>/tipos-cafe?origen=Colombia</code> → Filtrar por origen</li>
-              <li><code>/tipos-cafe?nombre=Arábica</code> → Buscar por nombre</li>
-              <li><code>/tipos-cafe?origen=Colombia&nombre=Arábica</code> → Combinar filtros</li>
+              <li><code>/profesionales?especialidad=Electricista</code> → Filtrar por especialidad</li>
+              <li><code>/profesionales?nombre=María</code> → Buscar por nombre</li>
             </ul>
           </li>
         </ul>
@@ -66,9 +57,7 @@
 
     <!-- Sección Usuarios -->
     <div class="card shadow-sm mb-4">
-      <div class="card-header bg-dark text-white">
-         Usuarios
-      </div>
+      <div class="card-header bg-dark text-white">Usuarios</div>
       <div class="card-body">
         <ul class="list-group">
           <li class="list-group-item"><span class="badge bg-success">GET</span> <a href="/usuarios">/usuarios</a> → Listar todos los usuarios</li>
@@ -77,7 +66,7 @@
           <li class="list-group-item"><span class="badge bg-warning text-dark">PUT</span> /usuarios/:id → Actualizar usuario</li>
           <li class="list-group-item"><span class="badge bg-danger">DELETE</span> /usuarios/:id → Eliminar usuario</li>
           <li class="list-group-item">
-           <strong>Filtros y búsqueda:</strong>
+            <strong>Filtros y búsqueda:</strong>
             <ul class="mt-2">
               <li><code>/usuarios?nombre=Pedro</code> → Buscar por nombre</li>
               <li><code>/usuarios?email=pedro@example.com</code> → Buscar por email</li>
@@ -88,15 +77,11 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="footer bg-black text-white text-center py-3 w-100">
     <p>Alumnas: Ana Delfina Iribarren y Jazmin Carrión</p>
     <p>Materia: Aplicaciones Híbridas</p>
     <p>Docente: Jonathan Emanuel Curz</p>
     <p>Comisión: DWM4AP</p>
   </footer>
-
-  <!-- Bootstrap JS (opcional) -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

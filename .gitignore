@@ -1,0 +1,34 @@
+# ===========================
+#  ARCHIVOS A IGNORAR
+# ===========================
+
+# Carpetas de dependencias
+node_modules/
+frontend/node_modules/
+
+# Archivos de entorno (NO subir nunca)
+.env
+frontend/.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Vite cache (frontend)
+frontend/node_modules/.vite
+frontend/dist/
+
+# Build de producción (si existiera)
+dist/
+build/
+
+# VSCode settings
+.vscode/
