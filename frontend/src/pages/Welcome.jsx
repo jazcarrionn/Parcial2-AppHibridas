@@ -16,7 +16,6 @@ function Welcome() {
   const navigate = useNavigate();
   const { user } = useUser();
 
-  // ✅ Redirección inteligente del botón CTA
   const handleComenzar = () => {
     if (!user) {
       navigate("/login"); // si no hay usuario → login

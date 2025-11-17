@@ -11,7 +11,6 @@ const UsuarioSchema = new mongoose.Schema({
     default: "cliente" 
   },
 
-  // ⭐ AGREGAMOS ESTO – RELACIÓN CON SERVICIOS
   serviciosContratados: [
     {
       type: mongoose.Schema.Types.ObjectId,

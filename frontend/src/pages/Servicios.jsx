@@ -8,8 +8,6 @@ function Servicios() {
   const [servicios, setServicios] = useState([]);
   const [loading, setLoading] = useState(true);
   const [mensaje, setMensaje] = useState("");
-
-  // ⭐ NUEVO → guardamos ids de servicios contratados
   const [idsContratados, setIdsContratados] = useState([]);
 
   // =====================================================

@@ -1,4 +1,3 @@
-// Modelo de profesional
 const mongoose = require("mongoose");
 
 const ProfesionalSchema = new mongoose.Schema({

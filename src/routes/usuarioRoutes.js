@@ -3,18 +3,18 @@ const router = express.Router();
 const controller = require("../controllers/usuarioController");
 const { verifyToken } = require("../middlewares/authMiddleware");
 
-// 1️⃣ RUTA FIJA → va primero SIEMPRE
+//  RUTA FIJA
 router.get("/perfil/me", verifyToken, controller.getProfile);
 
-// 2️⃣ RUTAS DE ACCIONES → segundas
+// RUTAS DE ACCIONES 
 router.post("/:userId/contratar/:servicioId", verifyToken, controller.contratarServicio);
 router.delete("/:userId/contratar/:servicioId", verifyToken, controller.cancelarServicio);
 
-// 3️⃣ RUTAS GENERALES
+// RUTAS GENERALES
 router.get("/", controller.getAll);
-router.post("/", controller.create);   // 🔥 LA SUBIMOS ANTES DE /:id
+router.post("/", controller.create);   
 
-// 4️⃣ ÚLTIMO SIEMPRE → RUTAS DINÁMICAS
+// RUTAS DINÁMICAS
 router.get("/:id", controller.getById);
 router.put("/:id", controller.update);
 router.delete("/:id", controller.remove);

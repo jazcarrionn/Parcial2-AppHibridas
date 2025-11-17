@@ -49,7 +49,7 @@ function App() {
 
         {/* FOOTER */}
         <footer className="main-footer">
-          © 2025 Orby App · Todos los derechos reservados
+          © 2025 Orby App · Todos los derechos reservados - Iribarren & Carrión
         </footer>
       </UserProvider>
     </BrowserRouter>

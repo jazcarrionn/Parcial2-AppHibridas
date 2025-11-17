@@ -4,14 +4,14 @@ import api from "../api/axiosInstance";
 import useUser from "../hooks/useUser";
 
 function Login() {
-  const { login, statusMessage, setStatusMessage } = useUser(); // ✅ agregado
+  const { login, statusMessage, setStatusMessage } = useUser(); 
   const navigate = useNavigate();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (statusMessage) {
-      setTimeout(() => setStatusMessage(""), 3000); // limpiar mensaje tras 3 seg
+      setTimeout(() => setStatusMessage(""), 3000); 
     }
   }, [statusMessage, setStatusMessage]);
 
@@ -40,7 +40,7 @@ function Login() {
         <h2>Iniciar sesión</h2>
         <p>Accedé para gestionar tus servicios.</p>
 
-        {/* ✅ Mensaje global de sesión cerrada */}
+        {/* Mensaje global de sesión cerrada */}
         {statusMessage && (
           <div className="message success">{statusMessage}</div>
         )}

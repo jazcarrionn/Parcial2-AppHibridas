@@ -7,7 +7,7 @@ const ServicioSchema = new mongoose.Schema({
   precioPromedio: { type: Number, required: true },
   userId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "Usuario", // referencia al modelo de usuario
+    ref: "Usuario", 
     required: true
   }
 });
