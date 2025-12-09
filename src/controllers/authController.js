@@ -2,7 +2,7 @@ const Usuario = require("../models/usuarioModel");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
-// Normaliza "prestador" -> "profesional"
+
 const normalizarRol = (rol) => {
   if (rol === "prestador") return "profesional";
   if (["admin", "cliente", "profesional"].includes(rol)) return rol;

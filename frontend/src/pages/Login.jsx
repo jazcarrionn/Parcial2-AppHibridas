@@ -4,16 +4,24 @@ import api from "../api/axiosInstance";
 import useUser from "../hooks/useUser";
 
 function Login() {
-  const { login, statusMessage, setStatusMessage } = useUser(); 
+  const { login, statusMessage, setStatusMessage } = useUser();
   const navigate = useNavigate();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
 
+  // Borrar mensaje global (por ejemplo "Sesión cerrada correctamente") a los 3s
   useEffect(() => {
-    if (statusMessage) {
-      setTimeout(() => setStatusMessage(""), 3000); 
-    }
+    if (!statusMessage) return;
+    const timer = setTimeout(() => setStatusMessage(""), 3000);
+    return () => clearTimeout(timer);
   }, [statusMessage, setStatusMessage]);
+
+  // Borrar error de credenciales a los 3s
+  useEffect(() => {
+    if (!error) return;
+    const timer = setTimeout(() => setError(""), 3000);
+    return () => clearTimeout(timer);
+  }, [error]);
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -21,6 +29,7 @@ function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+
     try {
       const res = await api.post("/auth/login", form);
       if (res.data?.user && res.data?.token) {
@@ -40,7 +49,7 @@ function Login() {
         <h2>Iniciar sesión</h2>
         <p>Accedé para gestionar tus servicios.</p>
 
-        {/* Mensaje global de sesión cerrada */}
+        {/* Mensaje global (ej: sesión cerrada correctamente) */}
         {statusMessage && (
           <div className="message success">{statusMessage}</div>
         )}
@@ -62,7 +71,10 @@ function Login() {
           />
           <button className="primary">Entrar</button>
         </form>
+
+        {/* Error de credenciales */}
         {error && <p className="message error">{error}</p>}
+
         <p className="redirect">
           ¿No tenés cuenta? <Link to="/register">Registrate</Link>
         </p>

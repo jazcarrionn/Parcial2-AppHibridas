@@ -3,8 +3,11 @@ const router = express.Router();
 const controller = require("../controllers/usuarioController");
 const { verifyToken } = require("../middlewares/authMiddleware");
 
-//  RUTA FIJA
+//  PERFIL DEL USUARIO LOGUEADO
 router.get("/perfil/me", verifyToken, controller.getProfile);
+
+// EDITAR PERFIL DEL USUARIO LOGUEADO
+router.put("/perfil/me", verifyToken, controller.updateProfileMe);
 
 // RUTAS DE ACCIONES 
 router.post("/:userId/contratar/:servicioId", verifyToken, controller.contratarServicio);

@@ -15,12 +15,13 @@ import useUser from "../hooks/useUser";
 import { useNavigate } from "react-router-dom";
 
 function Perfil() {
-  const { user, logout } = useUser();
+  const { user, logout, refreshProfile } = useUser();
   const navigate = useNavigate();
 
   const [servicios, setServicios] = useState([]);
   const [loading, setLoading] = useState(true);
   const [mensaje, setMensaje] = useState("");
+
   const [nuevoServicio, setNuevoServicio] = useState({
     nombre: "",
     categoria: "",
@@ -36,6 +37,14 @@ function Perfil() {
     descripcion: "",
     precioPromedio: "",
   });
+
+  // ✨ Estado para editar perfil
+  const [perfilEdit, setPerfilEdit] = useState({
+    nombre: "",
+    email: "",
+    telefono: "",
+  });
+  const [savingPerfil, setSavingPerfil] = useState(false);
 
   // ==============================================================
   // CARGA SEGÚN EL ROL
@@ -54,6 +63,44 @@ function Perfil() {
       if (userId) fetchServiciosPublicados(userId);
     }
   }, [user, navigate]);
+
+  // Inicializar formulario de perfil cuando tengamos el user
+  useEffect(() => {
+    if (user) {
+      setPerfilEdit({
+        nombre: user.nombre || "",
+        email: user.email || "",
+        telefono: user.telefono || "",
+      });
+    }
+  }, [user]);
+
+  // ==============================================================
+  // EDITAR PERFIL (nombre, email, teléfono)
+  // ==============================================================
+  const handlePerfilChange = (e) => {
+    const { name, value } = e.target;
+    setPerfilEdit((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleGuardarPerfil = async (e) => {
+    e.preventDefault();
+    setSavingPerfil(true);
+    try {
+      await api.put("/usuarios/perfil/me", perfilEdit);
+      await refreshProfile();
+      setMensaje("✅ Perfil actualizado correctamente");
+    } catch (error) {
+      console.error("Error al actualizar perfil:", error);
+      setMensaje("❌ No se pudo actualizar el perfil");
+    } finally {
+      setSavingPerfil(false);
+      setTimeout(() => setMensaje(""), 3000);
+    }
+  };
 
   // ==============================================================
   // PROFESIONAL → Servicios publicados
@@ -202,6 +249,7 @@ function Perfil() {
         <div className="perfil-info-box">
           <h2>{user.nombre}</h2>
           <p>{user.email}</p>
+          {user.telefono && <p>{user.telefono}</p>}
 
           <p className="perfil-rol">
             {user.rol === "profesional" ? "Prestador de servicios" : "Cliente"}
@@ -211,6 +259,48 @@ function Perfil() {
         <button className="logout-btn" onClick={logout}>
           <FaSignOutAlt /> Cerrar sesión
         </button>
+      </div>
+
+      {/* EDITAR PERFIL */}
+      <div className="perfil-edit-box">
+        <h3>Editar mis datos</h3>
+        <form onSubmit={handleGuardarPerfil} className="perfil-edit-form">
+          <div className="form-row">
+            <label>Nombre</label>
+            <input
+              type="text"
+              name="nombre"
+              value={perfilEdit.nombre}
+              onChange={handlePerfilChange}
+              required
+            />
+          </div>
+
+          <div className="form-row">
+            <label>Email</label>
+            <input
+              type="email"
+              name="email"
+              value={perfilEdit.email}
+              onChange={handlePerfilChange}
+              required
+            />
+          </div>
+
+          <div className="form-row">
+            <label>Teléfono (opcional)</label>
+            <input
+              type="text"
+              name="telefono"
+              value={perfilEdit.telefono}
+              onChange={handlePerfilChange}
+            />
+          </div>
+
+          <button className="primary" type="submit" disabled={savingPerfil}>
+            {savingPerfil ? "Guardando..." : "Guardar cambios"}
+          </button>
+        </form>
       </div>
 
       {/* MENSAJE */}
@@ -239,10 +329,6 @@ function Perfil() {
             <h4>No hay servicios aún</h4>
             <p>Aquí se mostrarán cuando los contrates.</p>
           </div>
-
-
-
-
         ) : (
           <div className="perfil-servicios-grid">
             {servicios
@@ -258,9 +344,7 @@ function Perfil() {
                 else if (servicio.categoria?.includes("Evento"))
                   iconCategoria = <FaCalendarAlt />;
 
-                // ==============================================================
                 // CLIENTE → Tarjeta moderna
-                // ==============================================================
                 if (user.rol === "cliente") {
                   return (
                     <div className="servicio-contratado-card" key={servicio._id}>
@@ -289,9 +373,7 @@ function Perfil() {
                   );
                 }
 
-                // ==============================================================
                 // PROFESIONAL → tarjeta original
-                // ==============================================================
                 return (
                   <div className="perfil-servicio-card" key={servicio._id}>
                     <h4>{servicio.nombre}</h4>

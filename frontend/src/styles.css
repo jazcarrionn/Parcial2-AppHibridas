@@ -186,6 +186,31 @@ html, body {
   animation: fadeUp 0.6s ease both;
 }
 
+.login-box .message {
+  position: static !important;      
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+
+  margin-top: 0.9rem;               
+  margin-bottom: 0.6rem;            
+  text-align: center;
+}
+
+.login-box .message.error,
+.login-box .message.success {
+  border-radius: 16px;               
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+}
+
+
 
 
 
@@ -1026,6 +1051,105 @@ html, body {
 
 
 
+/* ====== EDITAR PERFIL ====== */
+
+.perfil-edit-box {
+  width: 96%;
+  margin-top: -30px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 24px 28px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+.perfil-edit-box h3 {
+  font-size: 1.2rem;
+  margin: 0;
+  font-weight: 700;
+  color: #111827;
+}
+
+.perfil-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.perfil-edit-form .form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.perfil-edit-form label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* inputs más anchos, redondeados y cómodos */
+/* ===== EDITAR PERFIL – inputs unificados (incluye contraseña) ===== */
+.perfil-edit-form input,
+.perfil-edit-box .password-wrapper input {
+  width: 96%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  outline: none;
+  background-color: #f9fafb;  /* mismo color que los demás */
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.perfil-edit-form input:focus,
+.perfil-edit-box .password-wrapper input:focus {
+  border-color: #1e2f5d;
+  box-shadow: 0 0 0 2px rgba(30, 47, 93, 0.15);
+  background-color: #ffffff;  /* mismo efecto de foco que los otros */
+}
+
+
+/* botón alineado a la derecha y más contenido */
+.perfil-edit-form button.primary {
+  align-self: flex-end;
+  max-width: 260px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+
+/* un poco más compacto en mobile */
+@media (max-width: 768px) {
+  .perfil-edit-box {
+    margin: 24px 16px 32px;
+    padding: 20px 18px;
+  }
+
+  .perfil-edit-form button.primary {
+    max-width: 100%;
+  }
+}
 
 
 
@@ -1058,9 +1182,9 @@ html, body {
   border-radius: 20px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
   padding: 2.5rem;
-  width: 100%;
-  max-width: 900px;
+  width: 102%;
   margin: 2rem auto;
+  margin-top: -35px;
   box-sizing: border-box;
 }
 

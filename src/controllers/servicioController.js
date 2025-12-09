@@ -1,6 +1,6 @@
 const Servicio = require("../models/servicioModel");
 
-// ✅ GET /servicios
+//  GET /servicios
 exports.getAll = async (req, res) => {
   try {
     const { userId } = req.query;
@@ -12,8 +12,7 @@ exports.getAll = async (req, res) => {
   }
 };
 
-
-// ✅ GET /servicios/:id
+//  GET /servicios/:id
 exports.getById = async (req, res) => {
   try {
     const servicio = await Servicio.findById(req.params.id);
@@ -24,7 +23,7 @@ exports.getById = async (req, res) => {
   }
 };
 
-// ✅ POST /servicios
+//  POST /servicios
 exports.create = async (req, res) => {
   try {
     const { nombre, categoria, descripcion, precioPromedio, userId } = req.body;
@@ -51,7 +50,7 @@ exports.create = async (req, res) => {
 };
 
 
-// ✅ PUT /servicios/:id
+//  PUT /servicios/:id
 exports.update = async (req, res) => {
   try {
     const actualizado = await Servicio.findByIdAndUpdate(req.params.id, req.body, { new: true });
@@ -61,7 +60,7 @@ exports.update = async (req, res) => {
   }
 };
 
-// ✅ DELETE /servicios/:id
+//  DELETE /servicios/:id
 exports.remove = async (req, res) => {
   try {
     await Servicio.findByIdAndDelete(req.params.id);

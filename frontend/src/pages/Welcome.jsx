@@ -15,7 +15,6 @@ function Welcome() {
   const [view, setView] = useState("cliente");
   const navigate = useNavigate();
   const { user } = useUser();
-
   const handleComenzar = () => {
     if (!user) {
       navigate("/login"); // si no hay usuario → login

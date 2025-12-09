@@ -77,7 +77,7 @@ exports.getProfile = async (req, res) => {
   }
 };
 
-// ⭐ CONTRATAR SERVICIO
+//CONTRATAR SERVICIO
 exports.contratarServicio = async (req, res) => {
   try {
     const { userId, servicioId } = req.params;
@@ -96,7 +96,7 @@ exports.contratarServicio = async (req, res) => {
   }
 };
 
-// ⭐ CANCELAR SERVICIO
+// CANCELAR SERVICIO
 exports.cancelarServicio = async (req, res) => {
   try {
     const { userId, servicioId } = req.params;
@@ -113,5 +113,38 @@ exports.cancelarServicio = async (req, res) => {
     res.json({ message: "Servicio cancelado" });
   } catch (error) {
     res.status(500).json({ message: error.message });
+  }
+};
+
+// editar perfil
+exports.updateProfileMe = async (req, res) => {
+  try {
+    const userId = req.user.id || req.user._id;
+
+    if (!userId) {
+      return res.status(400).json({ message: "Usuario no válido" });
+    }
+
+    const { nombre, email, telefono } = req.body;
+
+    const usuario = await Usuario.findById(userId);
+    if (!usuario) {
+      return res.status(404).json({ message: "Usuario no encontrado" });
+    }
+
+    if (nombre !== undefined) usuario.nombre = nombre;
+    if (email !== undefined) usuario.email = email;
+    if (telefono !== undefined) usuario.telefono = telefono;
+
+    await usuario.save();
+
+    // devolvemos el usuario sin el password
+    const usuarioObj = usuario.toObject();
+    delete usuarioObj.password;
+
+    return res.json(usuarioObj);
+  } catch (error) {
+    console.error("Error al actualizar el perfil:", error);
+    return res.status(500).json({ message: "Error al actualizar el perfil" });
   }
 };
